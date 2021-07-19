@@ -1,0 +1,14 @@
+# Demonstration based control
+In this category, the learner imitates given a set of demonstrations. Thus, the input is a ReplayBuffer containing the set of state-action pairs. For some algorithms, you can use `state_only` option to imitate from observations only.
+The environment wrapper `AbsorbingState` is provided. It could be useful to learn whether reaching a particular [absorbing state](https://arxiv.org/abs/1809.02925) is a desired behaviour.
+
+
+- `adversarial`: [GAIL](https://proceedings.neurips.cc/paper/2016/file/cc7e2b878868cbae992d1fb743995d8f-Paper.pdf) [DAC](https://arxiv.org/abs/1809.02925)
+- `double_buffer`: [SQIL](https://arxiv.org/abs/1905.11108)
+- `dril`: [DRIL](https://openreview.net/forum?id=rkgbYyHtwB)
+- `gmmil`: [GMMIL](https://www-users.cs.umn.edu/~hspark/mmd.pdf)
+- `red`: [RED](https://arxiv.org/abs/1905.06750)
+- `pwil`: [PWIL](https://arxiv.org/abs/2006.04678)
+- `ORIL`: [ORIL](https://arxiv.org/abs/2011.13885)
+- `value_dice`: [ValueDICE](https://arxiv.org/abs/1912.05032v1)
+- `purl`: [PURL](https://arxiv.org/abs/1911.00459)
