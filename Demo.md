@@ -2,7 +2,7 @@
 In this category, the learner imitates given a set of demonstrations. Thus, the input is a ReplayBuffer containing the set of state-action pairs. For some algorithms, you can use `state_only` option to imitate from observations only.
 The environment wrapper `AbsorbingState` is provided. It could be useful to learn whether reaching a particular [absorbing state](https://arxiv.org/abs/1809.02925) is a desired behaviour.
 
-
+- `bc`: Behavioural cloning (BC), the BC process happens in `bc` not in `learn`, so you can easily do a BC initialization.
 - `adversarial`: [GAIL](https://proceedings.neurips.cc/paper/2016/file/cc7e2b878868cbae992d1fb743995d8f-Paper.pdf) [DAC](https://arxiv.org/abs/1809.02925)
 - `double_buffer`: [SQIL](https://arxiv.org/abs/1905.11108)
 - `dril`: [DRIL](https://openreview.net/forum?id=rkgbYyHtwB)
