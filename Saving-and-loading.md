@@ -5,7 +5,7 @@ leaner.save('path/learner.zip')
 This will save additional modules as well for algorithms like `adversarial` (discriminator) for instance.
 
 # Loading
-If you want to resume an imitation training, here is how to do:
+When loading a learner, its methods are back to the originals. Thus, you need to decorate after loading to resume an imitation training. Here is how to do:
 ## Algorithms without any additional modules
 For simple algorithms without any additional modules like `bc`, `gmmil`, `double_buffer`, you can simply do:
 ```python
