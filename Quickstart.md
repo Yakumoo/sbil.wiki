@@ -10,8 +10,8 @@ from stable_baselines3 import SAC
 from sbil import adversarial
 
 model = SAC('MlpPolicy', 'CartPole-v1')
-model = adversarial(model, demo_buffer='path/buffer.pkl')
-model.learn(total_timesteps=10000)
+model = adversarial(model, demo_buffer='path/buffer.pkl') # decorate
+model.learn(total_timesteps=10000) # imitation learning process
 ```
 
 ## Provided script
