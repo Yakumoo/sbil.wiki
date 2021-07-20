@@ -1,4 +1,6 @@
-# Learn
+Sbil provides some useful scripts. To make it work, yaml configuration file is required
+
+# Configuration file
 
 ```yaml
 env: # REQUIRED
@@ -16,7 +18,7 @@ env: # REQUIRED
     n_envs: 2 # Number of environments to process
     VecEnv: Dummy # Either Dummy, SubProc
 
-learner: # REQUIRED
+learner:
     class: SAC # REQUIRED: Stable Baselines model class
     policy: # REQUIRED:
         class: MlpPolicy # policy class
@@ -27,19 +29,78 @@ learner: # REQUIRED
     # additional arguments
     batch_size: 512 # example
 
-algorithm: # optional
-    # choose decorator from a category
-    # alternatives:
+algorithm:
+    # choose decorator from a category, alternatives:
     # goal: rce
     # query: dagger
     demo: adversarial
     # additional arguments to parse to the decorator
     demo_buffer: path/demo_buffer.pkl
     state_only: false # example
+
+learn:
+    total_timesteps: 1000000
+    # additional arguments
+    callback: # example
+        class: EvalCallback
+        n_eval_episodes: 2
+        deterministic: true
+
+save:
+    learner: # save the leaner given the path
+    env: # save env particularly for VecNormalize
+    policy: # save the policy given the path
+
+evaluate:
+    # you must specify either learner: load or learner: policy: load, the policy has the priority
+    # Otherwise, the learner is loaded from scratch (not trained).
+    # see https://github.com/DLR-RM/stable-baselines3/blob/master/stable_baselines3/common/evaluation.py#L11
+    deterministic: true
+    n_eval_episodes: 2
+
+tune:
+    log:
+    n_jobs:
+    learner: # hyperparameters of the learner to tune
+    algorithm: # hyperparameters of the algorithm to tune
+
+
+# define your classes, functions and variables
+# specify a python script or use | and write your python code
+# available modules are:
+#   numpy as np
+#   torch as th
+#   stable_baselines3 as sb
+#   pandas as pd
+declare:
+```
+You can set `ok: false` to an optional key to disable it with one line
+# Learn
+Train a learner with an algorithm.
+
+Required: `env`, `learner`
+Optional: `algorithm`, `learn`, `save`, `declare`
+```
+python -m sbil.learn -c path/my_config.yaml
 ```
 
 # Evaluate
+Evaluate a learner.
 
+Required: `env`, `leaner`, `evaluate`
+Optional: `declare`
+```
+python -m sbil.evaluate -c path/my_config.yaml
+```
 # Tune
+Tune a learner and an algorithm.
 
-# Configuration file
+Required: `env`, `leaner`, `tune`
+Optional: `algorithm`, `declare`
+```
+python -m sbil.tune -c path/my_config.yaml
+```
+
+
+
+Maybe add `generate_demo`
