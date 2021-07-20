@@ -54,7 +54,7 @@ save:
 evaluate:
     # You must specify either learner: load or learner: policy: load, the policy has the priority
     # Otherwise, the learner is loaded from scratch (not trained).
-    # see https://github.com/DLR-RM/stable-baselines3/blob/master/stable_baselines3/common/evaluation.py#L11
+    # https://github.com/DLR-RM/stable-baselines3/blob/master/stable_baselines3/common/evaluation.py
     deterministic: true
     n_eval_episodes: 2
 
@@ -65,8 +65,9 @@ tune:
     algorithm: # hyperparameters of the algorithm to tune
 
 
-# define your classes, functions and variables, for example, you can define your custom callback or policy
-# specify a python script .py or use | and write your python code
+# Define your classes, functions and variables, for example
+# You can define your custom callback or policy
+# Specify a python script .py or use | and write your python code
 # available modules are:
 #   numpy as np
 #   torch as th
