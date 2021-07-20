@@ -1,4 +1,4 @@
-Sbil provides some useful scripts. To make it work, yaml configuration file is required
+Sbil provides some useful scripts. To make it work, a yaml configuration file is required.
 
 # Configuration file
 
@@ -13,7 +13,7 @@ env: # REQUIRED
     max_episode_steps: 1500 # time limit
     TimeLimitAware: false # use TimeLimitAware wrapper or not
     AbsorbingState: true # use AbsorbingState wrapper or not
-    normalize: # dict: parse arguments to VecNormalize
+    normalize: # VecNormalize arguments
         training: true # example
     n_envs: 2 # Number of environments to process
     VecEnv: Dummy # Either Dummy, SubProc
@@ -34,7 +34,7 @@ algorithm:
     # goal: rce
     # query: dagger
     demo: adversarial
-    # additional arguments to parse to the decorator
+    # additional arguments for the decorator
     demo_buffer: path/demo_buffer.pkl
     state_only: false # example
 
@@ -52,7 +52,7 @@ save:
     policy: # save the policy given the path
 
 evaluate:
-    # you must specify either learner: load or learner: policy: load, the policy has the priority
+    # You must specify either learner: load or learner: policy: load, the policy has the priority
     # Otherwise, the learner is loaded from scratch (not trained).
     # see https://github.com/DLR-RM/stable-baselines3/blob/master/stable_baselines3/common/evaluation.py#L11
     deterministic: true
@@ -65,14 +65,17 @@ tune:
     algorithm: # hyperparameters of the algorithm to tune
 
 
-# define your classes, functions and variables
-# specify a python script or use | and write your python code
+# define your classes, functions and variables, for example, you can define your custom callback or policy
+# specify a python script .py or use | and write your python code
 # available modules are:
 #   numpy as np
 #   torch as th
 #   stable_baselines3 as sb
 #   pandas as pd
-declare:
+declare: |
+    a = 2
+    def b():
+        print("sbil", np.arange(2))
 ```
 You can set `ok: false` to an optional key to disable it with one line
 # Learn
