@@ -48,8 +48,9 @@ learn:
 
 save:
     learner: # save the leaner given the path
-    env: # save env particularly for VecNormalize
     policy: # save the policy given the path
+    buffer: # save the replay buffer if off policy
+    env: # save env if VecNormalize
 
 evaluate:
     # You must specify either learner: load or learner: policy: load, the policy has the priority
