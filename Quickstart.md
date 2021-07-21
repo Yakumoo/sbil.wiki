@@ -6,12 +6,15 @@ pip install git+https://github.com/Yakumoo/sbil.git
 # Quickstart
 ## Custom script
 ```python
-from stable_baselines3 import SAC
-from sbil import adversarial
+from stable_baselines3 import PPO
+from sbil.demo import adversarial
+from sbil.data import generate_demo
+import gym
 
-model = SAC('MlpPolicy', 'CartPole-v1')
-model = adversarial(model, demo_buffer='path/buffer.pkl') # decorate
-model.learn(total_timesteps=10000) # imitation learning process
+env = gym.make('CartPole-v0')
+model = PPO("MlpPolicy", env)
+model = adversarial(model, demo_buffer=generate_demo(env))
+model.learn(total_timesteps=10000)
 ```
 
 ## Provided script
@@ -21,15 +24,14 @@ env:
     id: CartPole-v1
 
 learner:
-    class: SAC
+    class: PPO
     policy: MlpPolicy
 
 algorithm:
     demo: adversarial
-    demo_buffer: path/buffer.pkl
 
 learn:
-    total_timesteps: 100000
+    total_timesteps: 10000
 ```
 ```shell
 python -m still.learn -c path/my_config.yaml
