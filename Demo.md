@@ -9,6 +9,7 @@ The environment wrapper `AbsorbingState` is provided. It could be useful to lear
 - `gmmil`: [GMMIL](https://www-users.cs.umn.edu/~hspark/mmd.pdf)
 - `red`: [RED](https://arxiv.org/abs/1905.06750)
 - `pwil`: [PWIL](https://arxiv.org/abs/2006.04678)
-- `ORIL`: [ORIL](https://arxiv.org/abs/2011.13885)
+- `oril`: [ORIL](https://arxiv.org/abs/2011.13885)
 - `value_dice`: [ValueDICE](https://arxiv.org/abs/1912.05032v1)
 - `purl`: [PURL](https://arxiv.org/abs/1911.00459)
+- `awac`: [AWAC](https://arxiv.org/abs/2006.09359v6), this is not an imitation algorithm and the rewards of the demo_buffer matter.
