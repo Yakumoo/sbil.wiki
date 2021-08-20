@@ -4,7 +4,7 @@ Sbil provides some useful scripts. To make it work, a yaml configuration file is
 
 ```yaml
 env: # REQUIRED
-    import: my_gym_module # the module name to import if needed
+    gym package: my_gym_module # the module name to import if needed
     id: my_env-v0 # REQUIRED: The environement id
     # add additional arguments to the env maker
     my_arg: 42
