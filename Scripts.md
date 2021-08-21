@@ -28,6 +28,9 @@ learner:
     load: path/model.zip # learner to load
     # additional arguments
     batch_size: 512 # example
+    # optional: load a replay buffer
+    # set to true if it can be deduced from demo_buffer in algorithm
+    load_replay_buffer: path/buffer.pkl
 
 algorithm:
     # choose decorator from a category, alternatives:
@@ -41,10 +44,16 @@ algorithm:
 learn:
     total_timesteps: 1000000
     # additional arguments
-    callback: # example
-        class: EvalCallback
-        n_eval_episodes: 2
-        deterministic: true
+    callback: # you can use multiple callbacks
+        EvalCallback:
+            n_eval_episodes: 2
+            deterministic: true
+    # optional: pretrain with behavioural cloning initialization
+    # If demo_buffer can be deduced fro algorithm, you can directly give
+    # the gradients_steps value instead of the dict 
+    pretrain:
+        gradients_steps: 1000
+        demo_buffer: path/demo_buffer.pkl # you can omit if it can be deduced 
 
 save:
     learner: # save the leaner given the path
